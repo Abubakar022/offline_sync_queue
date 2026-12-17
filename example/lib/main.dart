@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:offline_sync_queue/offline_sync_queue.dart';
+import 'package:dart_offline_sync_queue/dart_offline_sync_queue.dart';
 
 void main() {
   runApp(const OfflineSyncExampleApp());

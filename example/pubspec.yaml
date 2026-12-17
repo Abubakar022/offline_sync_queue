@@ -1,5 +1,5 @@
-name: offline_sync_queue_example
-description: Example app demonstrating offline_sync_queue.
+name: dart_offline_sync_queue_example
+description: Example app demonstrating dart_offline_sync_queue.
 publish_to: none
 
 environment:
@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  offline_sync_queue:
+  dart_offline_sync_queue:
     path: ../
 
 dev_dependencies:

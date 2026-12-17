@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:offline_sync_queue/offline_sync_queue.dart';
+import 'package:dart_offline_sync_queue/dart_offline_sync_queue.dart';
 
 void main() {
   group('OfflineSyncQueue', () {

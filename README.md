@@ -1,4 +1,4 @@
-# offline_sync_queue
+# dart_offline_sync_queue
 
 A lightweight, **zero-dependency** offline-first request and mutation sync queue for Dart and Flutter.  
 Use it whenever user actions (creating orders, submitting forms, saving notes, or sending messages) must survive flaky networks, retry automatically with exponential backoff, and never execute twice.
@@ -31,17 +31,17 @@ Use it whenever user actions (creating orders, submitting forms, saving notes, o
 
 ## 5-Minute Quick Start
 
-Add `offline_sync_queue` to your `pubspec.yaml`:
+Add `dart_offline_sync_queue` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  offline_sync_queue: ^1.0.0
+  dart_offline_sync_queue: ^1.0.0
 ```
 
 Create a queue, enqueue a task, and let the engine handle retries and ordering:
 
 ```dart
-import 'package:offline_sync_queue/offline_sync_queue.dart';
+import 'package:dart_offline_sync_queue/dart_offline_sync_queue.dart';
 
 Future<void> main() async {
   final queue = OfflineSyncQueue(

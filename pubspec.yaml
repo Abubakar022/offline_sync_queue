@@ -1,4 +1,4 @@
-name: offline_sync_queue
+name: dart_offline_sync_queue
 description: >-
   Zero-dependency, offline-first request and mutation sync queue for Dart and
   Flutter with priority ordering, exponential backoff, jitter, idempotency,

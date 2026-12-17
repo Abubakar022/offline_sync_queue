@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:offline_sync_queue/offline_sync_queue.dart';
+import 'package:dart_offline_sync_queue/dart_offline_sync_queue.dart';
 
 void main() {
   test('randomized offline/online flapping and failure stress simulation', () async {
@@ -120,7 +120,7 @@ void main() {
 
     // Print human-readable summary for visual verification.
     // ignore: avoid_print
-    print('=== offline_sync_queue Stress Simulation ===');
+    print('=== dart_offline_sync_queue Stress Simulation ===');
     // ignore: avoid_print
     print('Sample Event Trace (first 12 events):');
     for (final String line in sampleLogs) {
