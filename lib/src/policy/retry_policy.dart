@@ -21,7 +21,7 @@ class RetryPolicy {
     this.maxDelay = const Duration(minutes: 5),
     this.backoffMultiplier = 2.0,
     this.jitterFactor = 0.2,
-    math.Random? random,
+    this._random,
   }) : assert(maxRetries >= 0, 'maxRetries must be non-negative'),
        assert(
          backoffMultiplier >= 1.0,
@@ -30,8 +30,7 @@ class RetryPolicy {
        assert(
          jitterFactor >= 0.0 && jitterFactor <= 1.0,
          'jitterFactor must be between 0.0 and 1.0',
-       ),
-       _random = random;
+       );
 
   /// A policy that disables retries and dead-letters tasks on first failure.
   RetryPolicy.noRetry()
@@ -70,7 +69,8 @@ class RetryPolicy {
 
     final int exponent = attemptCount <= 1 ? 0 : attemptCount - 1;
     final double rawMs =
-        baseDelay.inMilliseconds * math.pow(backoffMultiplier, exponent);
+        baseDelay.inMilliseconds *
+        math.pow(backoffMultiplier, exponent).toDouble();
     final double maxMs = maxDelay.inMilliseconds.toDouble();
     final double cappedMs = rawMs.isFinite ? math.min(rawMs, maxMs) : maxMs;
 
