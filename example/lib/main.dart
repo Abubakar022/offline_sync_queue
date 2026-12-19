@@ -185,18 +185,12 @@ class _SyncDemoPageState extends State<SyncDemoPage> {
                       );
                     },
                   ),
-                  _ActionButton(
-                    label: 'Enqueue Order',
-                    onTap: _enqueueOrder,
-                  ),
+                  _ActionButton(label: 'Enqueue Order', onTap: _enqueueOrder),
                   _ActionButton(
                     label: 'Retry Dead-Letters',
                     onTap: _queue.retryDeadLetters,
                   ),
-                  _ActionButton(
-                    label: 'Clear All',
-                    onTap: _queue.clear,
-                  ),
+                  _ActionButton(label: 'Clear All', onTap: _queue.clear),
                 ],
               ),
               const SizedBox(height: 16),
@@ -263,10 +257,7 @@ class _CountCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              Text(
-                label,
-                style: const TextStyle(color: Color(0xFF4B5563)),
-              ),
+              Text(label, style: const TextStyle(color: Color(0xFF4B5563))),
             ],
           );
         },

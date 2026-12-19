@@ -81,29 +81,29 @@ void main() {
       expect(fail.errorMessage, 'bad');
       expect(pause.shouldPauseQueue, isTrue);
       expect(pause.retryable, isTrue);
-      expect(
-        ok,
-        equals(const SyncResult(success: true, retryable: false)),
-      );
+      expect(ok, equals(const SyncResult(success: true, retryable: false)));
       expect(ok.hashCode, isNot(equals(fail.hashCode)));
       expect(fail.toString(), contains('retryable: false'));
     });
   });
 
   group('RetryPolicy', () {
-    test('computes exponential backoff without jitter and caps at maxDelay', () {
-      final RetryPolicy policy = RetryPolicy(
-        baseDelay: const Duration(seconds: 2),
-        maxDelay: const Duration(seconds: 10),
-        backoffMultiplier: 2.0,
-        jitterFactor: 0.0,
-      );
+    test(
+      'computes exponential backoff without jitter and caps at maxDelay',
+      () {
+        final RetryPolicy policy = RetryPolicy(
+          baseDelay: const Duration(seconds: 2),
+          maxDelay: const Duration(seconds: 10),
+          backoffMultiplier: 2.0,
+          jitterFactor: 0.0,
+        );
 
-      expect(policy.computeDelay(1), const Duration(seconds: 2));
-      expect(policy.computeDelay(2), const Duration(seconds: 4));
-      expect(policy.computeDelay(3), const Duration(seconds: 8));
-      expect(policy.computeDelay(4), const Duration(seconds: 10));
-    });
+        expect(policy.computeDelay(1), const Duration(seconds: 2));
+        expect(policy.computeDelay(2), const Duration(seconds: 4));
+        expect(policy.computeDelay(3), const Duration(seconds: 8));
+        expect(policy.computeDelay(4), const Duration(seconds: 10));
+      },
+    );
 
     test('applies deterministic seeded jitter within bounds', () {
       final RetryPolicy policyA = RetryPolicy(

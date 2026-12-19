@@ -1,9 +1,9 @@
 name: dart_offline_sync_queue
 description: >-
-  Zero-dependency, offline-first request and mutation sync queue for Dart and
-  Flutter with priority ordering, exponential backoff, jitter, idempotency,
-  dead-letter handling, and pluggable storage.
-version: 1.0.0
+  Zero-dependency offline-first sync queue for Dart & Flutter with priority
+  ordering, exponential backoff, idempotency, dead-lettering, and pluggable
+  storage.
+version: 1.0.1
 repository: https://github.com/Abubakar022/offline_sync_queue
 issue_tracker: https://github.com/Abubakar022/offline_sync_queue/issues
 

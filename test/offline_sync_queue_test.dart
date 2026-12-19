@@ -74,18 +74,10 @@ void main() {
       );
 
       final SyncTask first = await queue.enqueue(
-        SyncTask(
-          id: 'a1',
-          type: 'order',
-          idempotencyKey: 'order-123',
-        ),
+        SyncTask(id: 'a1', type: 'order', idempotencyKey: 'order-123'),
       );
       final SyncTask duplicateKey = await queue.enqueue(
-        SyncTask(
-          id: 'a2',
-          type: 'order',
-          idempotencyKey: 'order-123',
-        ),
+        SyncTask(id: 'a2', type: 'order', idempotencyKey: 'order-123'),
       );
       final SyncTask duplicateId = await queue.enqueue(
         SyncTask(id: 'a1', type: 'order'),
@@ -122,9 +114,7 @@ void main() {
         );
 
         unawaited(
-          queue.enqueue(
-            SyncTask(id: 'retry-1', type: 'upload', maxRetries: 2),
-          ),
+          queue.enqueue(SyncTask(id: 'retry-1', type: 'upload', maxRetries: 2)),
         );
 
         // Initial attempt runs immediately.
@@ -257,64 +247,70 @@ void main() {
       await queue.dispose();
     });
 
-    test('recovers interrupted syncing tasks on init and purges succeeded', () async {
-      final InMemorySyncStorage storage = InMemorySyncStorage();
-      await storage.saveTask(
-        SyncTask(
-          id: 'stuck-1',
-          type: 'order',
-          status: SyncTaskStatus.syncing,
-        ),
-      );
+    test(
+      'recovers interrupted syncing tasks on init and purges succeeded',
+      () async {
+        final InMemorySyncStorage storage = InMemorySyncStorage();
+        await storage.saveTask(
+          SyncTask(
+            id: 'stuck-1',
+            type: 'order',
+            status: SyncTaskStatus.syncing,
+          ),
+        );
 
-      final OfflineSyncQueue queue = OfflineSyncQueue(
-        storage: storage,
-        autoProcess: false,
-        handler: (_) async => const SyncResult.success(),
-      );
-      await queue.init();
+        final OfflineSyncQueue queue = OfflineSyncQueue(
+          storage: storage,
+          autoProcess: false,
+          handler: (_) async => const SyncResult.success(),
+        );
+        await queue.init();
 
-      expect(queue.pendingCount.value, 1);
-      await queue.processQueue();
-      expect(queue.succeededCount.value, 1);
+        expect(queue.pendingCount.value, 1);
+        await queue.processQueue();
+        expect(queue.succeededCount.value, 1);
 
-      await queue.purgeSucceeded();
-      expect(queue.succeededCount.value, 0);
-      expect(await queue.getTasks(), isEmpty);
+        await queue.purgeSucceeded();
+        expect(queue.succeededCount.value, 0);
+        expect(await queue.getTasks(), isEmpty);
 
-      await queue.enqueue(SyncTask(id: 'c1', type: 'note'));
-      await queue.clear();
-      expect(queue.pendingCount.value, 0);
+        await queue.enqueue(SyncTask(id: 'c1', type: 'note'));
+        await queue.clear();
+        expect(queue.pendingCount.value, 0);
 
-      await queue.dispose();
-    });
+        await queue.dispose();
+      },
+    );
 
-    test('dispose cancels timers and ignores post-dispose calls safely', () async {
-      final Completer<SyncResult> inFlight = Completer<SyncResult>();
-      final OfflineSyncQueue queue = OfflineSyncQueue(
-        handler: (_) => inFlight.future,
-      );
+    test(
+      'dispose cancels timers and ignores post-dispose calls safely',
+      () async {
+        final Completer<SyncResult> inFlight = Completer<SyncResult>();
+        final OfflineSyncQueue queue = OfflineSyncQueue(
+          handler: (_) => inFlight.future,
+        );
 
-      await queue.enqueue(SyncTask(id: 'd1', type: 'slow'));
-      await queue.dispose();
-      // Calling dispose twice is safe.
-      await queue.dispose();
+        await queue.enqueue(SyncTask(id: 'd1', type: 'slow'));
+        await queue.dispose();
+        // Calling dispose twice is safe.
+        await queue.dispose();
 
-      // Completing the in-flight handler after dispose must not throw.
-      inFlight.complete(const SyncResult.success());
-      await Future<void>.delayed(Duration.zero);
+        // Completing the in-flight handler after dispose must not throw.
+        inFlight.complete(const SyncResult.success());
+        await Future<void>.delayed(Duration.zero);
 
-      // Post-dispose mutations are safe no-ops.
-      await queue.enqueue(SyncTask(id: 'd2', type: 'after'));
-      await queue.processQueue();
-      queue.pause();
-      queue.resume();
-      queue.setOnline(false);
-      expect(await queue.retryDeadLetters(), 0);
-      expect(await queue.getTasks(), isEmpty);
-      await queue.purgeSucceeded();
-      await queue.clear();
-      expect(queue.isDisposed, isTrue);
-    });
+        // Post-dispose mutations are safe no-ops.
+        await queue.enqueue(SyncTask(id: 'd2', type: 'after'));
+        await queue.processQueue();
+        queue.pause();
+        queue.resume();
+        queue.setOnline(false);
+        expect(await queue.retryDeadLetters(), 0);
+        expect(await queue.getTasks(), isEmpty);
+        await queue.purgeSucceeded();
+        await queue.clear();
+        expect(queue.isDisposed, isTrue);
+      },
+    );
   });
 }

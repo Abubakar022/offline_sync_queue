@@ -175,7 +175,9 @@ class SyncTask {
     id,
     type,
     Object.hashAllUnordered(
-      payload.entries.map((MapEntry<String, Object?> e) => Object.hash(e.key, e.value)),
+      payload.entries.map(
+        (MapEntry<String, Object?> e) => Object.hash(e.key, e.value),
+      ),
     ),
     idempotencyKey,
     priority,
